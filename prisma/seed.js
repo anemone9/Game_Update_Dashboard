@@ -338,7 +338,7 @@ async function main() {
     name: '三角洲行动',
     description:
       '战术射击游戏。站内赛季内容改为结合 TapTap、哔哩哔哩等中文平台整理，展示国服赛季名称、更新时间与重点玩法更新。',
-    coverImage: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2507950/header.jpg',
+    coverImage: '/delta-force.jpg',
     officialUrl: 'https://df.qq.com/',
     currentVersion: 'S12 微光｜11 月 5 日开启',
     updates: [

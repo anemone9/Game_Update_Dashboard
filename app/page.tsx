@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { ArrowDown, ArrowUpRight, CalendarDays, Radio, Sparkles } from 'lucide-react'
 import { prisma } from '@/lib/prisma'
+import { WUTHERING_WAVES_COVER } from '@/lib/game-covers'
 import GameGrid from '@/components/GameGrid'
 
 export const dynamic = 'force-dynamic'
@@ -17,17 +18,6 @@ function formatBeijingDate(date: Date) {
   const day = parts.find((part) => part.type === 'day')?.value
 
   return `${month} 月 ${day} 日`
-}
-
-function getLocalCover(gameName?: string | null) {
-  const covers: Record<string, string> = {
-    鸣潮: '/wuthering-waves.jpg',
-    异环: '/yihuan.jpg',
-    无畏契约: '/valorant.jpg',
-    CS2: '/cs2.jpg',
-  }
-
-  return (gameName && covers[gameName]) || '/delta-force.svg'
 }
 
 export default async function Home() {
@@ -64,15 +54,12 @@ export default async function Home() {
     }),
   ])
 
-  const featuredUpdate = upcomingUpdates[0]
-  const featuredCover = featuredUpdate?.game.coverImage || getLocalCover(featuredUpdate?.game.name || games[0]?.name)
-
   return (
     <main className="site-canvas">
       <section className="relative isolate min-h-[500px] overflow-hidden border-b border-white/10">
         <div
           className="media-fade absolute inset-0 -z-20 bg-cover bg-center opacity-55"
-          style={{ backgroundImage: `url(${featuredCover})` }}
+          style={{ backgroundImage: `url(${WUTHERING_WAVES_COVER})` }}
           aria-hidden="true"
         />
         <div className="absolute inset-0 -z-10 bg-black/50" aria-hidden="true" />

@@ -1,23 +1,13 @@
 import Link from 'next/link'
 import { ArrowLeft, ArrowUpRight, CalendarDays } from 'lucide-react'
 import { prisma } from '@/lib/prisma'
+import { getGameCover } from '@/lib/game-covers'
 import { notFound } from 'next/navigation'
 
 export const dynamic = 'force-dynamic'
 
 interface PageProps {
   params: { id: string }
-}
-
-const fallbackCoverImages: Record<string, string> = {
-  鸣潮: '/wuthering-waves.jpg',
-  异环: '/yihuan.jpg',
-  无畏契约: '/valorant.jpg',
-  CS2: '/cs2.jpg',
-}
-
-function getCover(gameName: string, coverImage?: string | null) {
-  return coverImage || fallbackCoverImages[gameName] || '/delta-force.svg'
 }
 
 export default async function GameDetail({ params }: PageProps) {
@@ -36,7 +26,7 @@ export default async function GameDetail({ params }: PageProps) {
     <main className="site-canvas">
       <section className="relative isolate min-h-[420px] overflow-hidden border-b border-white/10">
         <img
-          src={getCover(game.name, game.coverImage)}
+          src={getGameCover(game.name, game.coverImage)}
           alt=""
           className="media-fade absolute inset-0 -z-20 h-full w-full object-cover opacity-55"
         />

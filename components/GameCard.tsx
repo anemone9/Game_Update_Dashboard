@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { ArrowUpRight, Heart } from 'lucide-react'
+import { getDefaultGameCover, getGameCover } from '@/lib/game-covers'
 
 interface Game {
   id: string
@@ -22,17 +23,6 @@ interface GameCardProps {
   index?: number
 }
 
-const fallbackCoverImages: Record<string, string> = {
-  鸣潮: '/wuthering-waves.jpg',
-  异环: '/yihuan.jpg',
-  无畏契约: '/valorant.jpg',
-  CS2: '/cs2.jpg',
-}
-
-function getFallbackCoverImage(gameName: string) {
-  return fallbackCoverImages[gameName] ?? '/delta-force.svg'
-}
-
 function readFavorites() {
   return JSON.parse(localStorage.getItem('favorites') || '[]') as string[]
 }
@@ -46,13 +36,14 @@ export default function GameCard({ game, index = 0 }: GameCardProps) {
   const [countdown, setCountdown] = useState('')
   const [showTooltip, setShowTooltip] = useState(false)
   const [isPopping, setIsPopping] = useState(false)
-  const [imageSrc, setImageSrc] = useState(game.coverImage || getFallbackCoverImage(game.name))
+  const cover = getGameCover(game.name, game.coverImage)
+  const [imageSrc, setImageSrc] = useState(cover)
 
   const latestUpdate = game.updates[0]
 
   useEffect(() => {
-    setImageSrc(game.coverImage || getFallbackCoverImage(game.name))
-  }, [game.coverImage, game.name])
+    setImageSrc(cover)
+  }, [cover])
 
   useEffect(() => {
     const syncFavorite = () => setIsFavorite(readFavorites().includes(game.id))
@@ -117,7 +108,7 @@ export default function GameCard({ game, index = 0 }: GameCardProps) {
   }
 
   const handleImageError = () => {
-    const fallback = getFallbackCoverImage(game.name)
+    const fallback = getDefaultGameCover(game.name)
     if (imageSrc !== fallback) setImageSrc(fallback)
   }
 
