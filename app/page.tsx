@@ -132,8 +132,8 @@ export default async function Home() {
                     <div key={update.id} className="grid grid-cols-[82px_1fr] gap-3 py-3 first:pt-0 last:pb-0">
                       <span className="text-sm font-medium text-[#d7ff3f]">{formatBeijingDate(update.releaseDate)}</span>
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-medium text-white">{update.game.name}</p>
-                        <p className="mt-1 truncate text-xs text-zinc-400">{update.version || '版本更新'}</p>
+                        <p className="text-sm font-medium text-white [overflow-wrap:anywhere]">{update.game.name}</p>
+                        <p className="mt-1 text-xs text-zinc-400 [overflow-wrap:anywhere]">{update.version || '版本更新'}</p>
                       </div>
                     </div>
                   ))

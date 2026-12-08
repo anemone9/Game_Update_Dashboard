@@ -82,7 +82,7 @@ export default function GameGrid({ initialGames }: GameGridProps) {
     })
 
     filtered.sort((a, b) => {
-      if (sortBy === 'name') return a.name.localeCompare(b.name)
+      if (sortBy === 'name') return a.name.localeCompare(b.name, 'zh-CN')
       if (a.updates.length === 0) return 1
       if (b.updates.length === 0) return -1
 

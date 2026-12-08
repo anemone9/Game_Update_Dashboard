@@ -28,11 +28,6 @@ function formatFullDate(date: Date) {
   return fullDateFormatter.format(date).replace(/\//g, '-')
 }
 
-function toShortSummary(summary: string) {
-  const firstSentence = summary.split(/[。；!！?？]/)[0]?.trim() || summary
-  return firstSentence.length > 58 ? `${firstSentence.slice(0, 58).trim()}...` : firstSentence
-}
-
 export default async function TimelinePage() {
   const [upcomingUpdates, recentUpdates] = await Promise.all([
     prisma.update.findMany({
@@ -90,9 +85,9 @@ export default async function TimelinePage() {
                   <div className="min-w-0">
                     <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">
                       <span className="rounded-full bg-white px-2.5 py-1 font-medium text-black">{update.game.name}</span>
-                      {update.version ? <span className="truncate text-[#d7ff3f]">{update.version}</span> : null}
+                      {update.version ? <span className="text-[#d7ff3f] [overflow-wrap:anywhere]">{update.version}</span> : null}
                     </div>
-                    <p className="text-sm leading-6 text-zinc-300">{toShortSummary(update.summary)}</p>
+                    <p className="whitespace-pre-line text-sm leading-6 text-zinc-300 [overflow-wrap:anywhere]">{update.summary}</p>
                   </div>
                 </article>
               ))
@@ -115,9 +110,9 @@ export default async function TimelinePage() {
                 <span className="text-sm text-zinc-500">{formatFullDate(update.releaseDate)}</span>
                 <div>
                   <p className="text-sm font-medium text-white">{update.game.name}</p>
-                  {update.version ? <p className="mt-1 truncate text-xs text-[#d7ff3f]">{update.version}</p> : null}
+                  {update.version ? <p className="mt-1 text-xs text-[#d7ff3f] [overflow-wrap:anywhere]">{update.version}</p> : null}
                 </div>
-                <p className="text-sm leading-6 text-zinc-400">{toShortSummary(update.summary)}</p>
+                <p className="whitespace-pre-line text-sm leading-6 text-zinc-400 [overflow-wrap:anywhere]">{update.summary}</p>
               </article>
             ))}
           </div>

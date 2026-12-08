@@ -40,9 +40,9 @@ export default async function UpdatesPage() {
               </p>
               <div className="min-w-0">
                 <span className="rounded-full bg-white px-2.5 py-1 text-xs font-medium text-black">{update.game.name}</span>
-                {update.version ? <p className="mt-3 truncate text-xs text-[#d7ff3f]">{update.version}</p> : null}
+                {update.version ? <p className="mt-3 text-xs text-[#d7ff3f] [overflow-wrap:anywhere]">{update.version}</p> : null}
               </div>
-              <p className="text-sm leading-7 text-zinc-300">{update.summary}</p>
+              <p className="whitespace-pre-line text-sm leading-7 text-zinc-300 [overflow-wrap:anywhere]">{update.summary}</p>
             </article>
           ))}
         </div>
