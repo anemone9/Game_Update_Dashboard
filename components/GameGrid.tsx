@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Search, SlidersHorizontal } from 'lucide-react'
 import GameCard from './GameCard'
+import UpdateSearchResults from './UpdateSearchResults'
 
 interface Update {
   version?: string | null
@@ -44,6 +45,7 @@ export default function GameGrid({ initialGames }: GameGridProps) {
   const [filterType, setFilterType] = useState('all')
   const [sortBy, setSortBy] = useState('name')
   const [favorites, setFavorites] = useState<string[]>([])
+  const query = searchQuery.trim()
 
   useEffect(() => {
     const syncFavorites = () => setFavorites(readFavorites())
@@ -68,10 +70,11 @@ export default function GameGrid({ initialGames }: GameGridProps) {
   }, [])
 
   const filteredAndSortedGames = useMemo(() => {
+    const keyword = query.toLowerCase()
     const filtered = initialGames.filter((game) => {
       const matchesSearch =
-        game.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        game.description?.toLowerCase().includes(searchQuery.toLowerCase())
+        game.name.toLowerCase().includes(keyword) ||
+        game.description?.toLowerCase().includes(keyword)
 
       if (filterType === 'upcoming') {
         return matchesSearch && game.updates.length > 0 && new Date(game.updates[0].releaseDate).getTime() > Date.now()
@@ -92,7 +95,7 @@ export default function GameGrid({ initialGames }: GameGridProps) {
     })
 
     return filtered
-  }, [favorites, filterType, initialGames, searchQuery, sortBy])
+  }, [favorites, filterType, initialGames, query, sortBy])
 
   return (
     <section id="games" className="space-y-7 scroll-mt-24">
@@ -110,7 +113,9 @@ export default function GameGrid({ initialGames }: GameGridProps) {
             <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" size={18} />
             <input
               type="search"
-              placeholder="搜索游戏名或关键词"
+              placeholder="搜索游戏名或历史更新关键词"
+              aria-label="搜索游戏名或历史更新关键词"
+              maxLength={120}
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
               className="h-11 w-full rounded-md border border-white/10 bg-black/55 pl-10 pr-4 text-sm text-white placeholder:text-zinc-600 focus:border-[#d7ff3f] focus:outline-none"
@@ -150,13 +155,15 @@ export default function GameGrid({ initialGames }: GameGridProps) {
         </div>
       </div>
 
+      {query && <UpdateSearchResults key={query} query={query} />}
+
       {filteredAndSortedGames.length > 0 ? (
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
           {filteredAndSortedGames.map((game, index) => (
             <GameCard key={game.id} game={game} index={index} />
           ))}
         </div>
-      ) : (
+      ) : !query && (
         <div className="rounded-md border border-dashed border-white/15 px-6 py-14 text-center">
           <p className="text-lg text-zinc-300">没有找到符合条件的游戏</p>
           <p className="mt-2 text-sm text-zinc-600">换个关键词，或者切换筛选方式。</p>

@@ -79,17 +79,18 @@ export default async function GameDetail({ params }: PageProps) {
           {game.updates.map((update, index) => (
             <article
               key={update.id}
-              className="portal-reveal relative grid gap-3 pl-8 md:grid-cols-[170px_1fr]"
+              id={`update-${update.id}`}
+              className="portal-reveal relative grid scroll-mt-24 gap-3 pl-8 md:grid-cols-[170px_minmax(0,1fr)]"
               style={{ animationDelay: `${Math.min(index, 7) * 45}ms` }}
             >
               <span className="absolute left-0 top-5 h-[15px] w-[15px] rounded-full border-4 border-[#070707] bg-[#d7ff3f]" />
               <div className="py-5">
-                <p className="text-sm font-medium text-white">{update.version || '版本更新'}</p>
+                <p className="text-sm font-medium text-white [overflow-wrap:anywhere]">{update.version || '版本更新'}</p>
                 <p className="mt-1 text-xs text-zinc-600">
                   {update.releaseDate.toLocaleDateString('zh-CN', { timeZone: 'Asia/Shanghai' })}
                 </p>
               </div>
-              <p className="rounded-md border border-white/10 bg-[#0d0d0d] p-5 text-sm leading-7 text-zinc-300">{update.summary}</p>
+              <p className="rounded-md border border-white/10 bg-[#0d0d0d] p-5 text-sm leading-7 text-zinc-300 [overflow-wrap:anywhere]">{update.summary}</p>
             </article>
           ))}
         </div>
